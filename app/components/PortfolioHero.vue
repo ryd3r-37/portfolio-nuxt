@@ -1,5 +1,5 @@
 <script setup>
-import { ArrowUpRight, Github, Linkedin } from 'lucide-vue-next'
+import { ArrowUpRight, Github } from 'lucide-vue-next'
 </script>
 
 <template>
@@ -32,15 +32,9 @@ import { ArrowUpRight, Github, Linkedin } from 'lucide-vue-next'
           target="_blank"
           rel="noopener noreferrer"
         >
-          <Github :size="17" aria-hidden="true" /> GitHub <ArrowUpRight :size="15" aria-hidden="true" />
-        </a>
-        <a
-          class="btn btn-outline border-[#444444] text-[#dddddd] hover:border-[#ff3b3b] hover:bg-[#ff3b3b]/10 hover:text-white"
-          href="https://linkedin.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Linkedin :size="17" aria-hidden="true" /> LinkedIn <ArrowUpRight :size="15" aria-hidden="true" />
+          <Github :size="17" aria-hidden="true" />
+          GitHub
+          <ArrowUpRight :size="15" aria-hidden="true" />
         </a>
       </div>
     </div>
