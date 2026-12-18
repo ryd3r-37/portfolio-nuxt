@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 
 const techCategories = ref([
@@ -8,7 +8,7 @@ const techCategories = ref([
     desc: 'Relational schema design, normalization, and SQL query tuning.',
     items: [
       { name: 'PostgreSQL', icon: 'postgre.png' },
-      { name: 'MySQL', icon: 'mysql.png' }
+      { name: 'MySQL', icon: 'MySQL.png' }
     ]
   },
   {
@@ -17,7 +17,7 @@ const techCategories = ref([
     items: [
       { name: 'Java', icon: 'java.png' },
       { name: 'JavaScript', icon: 'javascript.png' },
-      { name: 'Tailwind CSS', icon: 'tailwind.png' },
+      { name: 'Tailwind CSS', icon: 'Tailwind.png' },
       { name: 'HTML5', icon: 'html.png' }
     ]
   },
@@ -25,14 +25,20 @@ const techCategories = ref([
     category: 'Tools & Development Workflow',
     desc: 'IDEs, version control platforms, and database management systems.',
     items: [
-      { name: 'VS Code', icon: 'vscode.png' },
+      { name: 'VS Code', icon: 'VsCode.png' },
       { name: 'Android Studio', icon: 'andstud.png' },
       { name: 'GitHub', icon: 'github.png' },
-      { name: 'Git', icon: 'git.png' }
+      { name: 'Git', icon: 'Git.png' }
     ]
   }
 ])
 
+const chartData = computed(() =>
+  techCategories.value.map(category => ({
+    category: category.category,
+    count: category.items.length
+  }))
+)
 
 useHead({
   title: 'Tech Stack | Juliane Cyruz Diaz'
@@ -66,6 +72,7 @@ useSeoMeta({
             Development Ecosystem
           </div>
         </div>
+        <TechStackChart :data="chartData" />
 
         <div class="space-y-6">
           <ContentCard 

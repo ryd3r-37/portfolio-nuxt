@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: portfolio-nuxt
+    runtime: node
+    buildCommand: npm install --no-audit --no-fund && npm run typecheck && npm run build
+    startCommand: npm run start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22
